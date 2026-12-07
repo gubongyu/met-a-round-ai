@@ -1,0 +1,55 @@
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Poetry virtualenv (in-project)
+.venv
+poetry.toml
+
+# Local setup scripts (environment-specific)
+scripts/*
+!scripts/eval_singleview_parity.py
+!scripts/smoke_mastr_strategies.py
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Checkpoints & model weights (large binary files)
+checkpoints/
+models/*.pt
+models/*.pth
+models/*.bin
+models/*.onnx
+models/*.safetensors
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Local pre-edit backups (Claude Code)
+.backups/
+
+# 실사진 검증셋 (바이너리 — 로컬/S3 에서만 보관)
+data/real_rooms/
+
+# 런타임 업로드 산출물 (사용자 업로드 방 사진)
+data/uploads/

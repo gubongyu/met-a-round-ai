@@ -1,0 +1,26 @@
+services:
+  # MySQL 데이터베이스 서비스
+  db:
+    image: mysql:8.0                     # 안정적인 8.0 버전을 권장 (필요시 최신버전은 mysql:latest)
+    container_name: mysql-server
+    restart: always                      # 에러나 재부팅 시 자동 재시작
+    ports:
+      - "3306:3306"                      # 윈도우 호스트 포트 3306 : 컨테이너 포트 3306 매핑
+    environment:
+      - MYSQL_ROOT_PASSWORD=root_pwd     # 최고 관리자(root) 계정 비밀번호
+      - MYSQL_DATABASE=my_database       # 최초 실행 시 자동으로 생성할 데이터베이스 이름
+      - MYSQL_USER=user_dev              # 일반 개발자 계정 생성
+      - MYSQL_PASSWORD=user_pwd          # 일반 개발자 계정 비밀번호
+      - TZ=Asia/Seoul                    # 컨테이너 내부 시간대 서울로 설정
+    command:
+      # 한글 깨짐 방지를 위한 UTF-8 인코딩 설정 및 기본 인증 플러그인 변경
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-authentication-plugin=mysql_native_password
+    volumes:
+      # 데이터가 날아가지 않도록 D드라이브(WSL) 내부에 영구 저장
+      - mysql_data:/var/lib/mysql
+
+# Docker가 관리하는 가상 볼륨 정의 (실제 파일은 D:\Docker\wsl 내부에 위치하게 됨)
+volumes:
+  mysql_data:
